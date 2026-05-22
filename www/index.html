@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>C++ High Performance Server</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel='stylesheet' href='style.css'>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:700,400&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: linear-gradient(135deg, #e0e9ff 0%, #f8bfff 100%);
+      font-family: 'Montserrat', Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .landing-container {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+      padding-bottom: 50px;
+    }
+
+    .hero-title {
+      font-size: 3.2rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #3487e8 0%, #8e34e8 60%, #e834a1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradient-shift 6s linear infinite alternate;
+      margin-bottom: 28px;
+      letter-spacing: 2px;
+      opacity: 0;
+      transform: translateY(-40px);
+      animation: fadeInUp 1.1s 0.1s cubic-bezier(.55, .09, .68, .53) forwards, gradient-shift 6s linear infinite alternate;
+    }
+
+    @keyframes gradient-shift {
+      from {
+        background-position: 0% 50%;
+      }
+      to {
+        background-position: 100% 50%;
+      }
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .subtitle {
+      font-size: 1.40rem;
+      color: #55597a;
+      margin-bottom: 42px;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeInUp 1.1s 0.25s cubic-bezier(.55, .09, .68, .53) forwards;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      padding: 0.95em 2.2em;
+      background: linear-gradient(90deg, #3487e8, #e834a1);
+      border: none;
+      border-radius: 30px;
+      color: white;
+      font-size: 1.2rem;
+      font-weight: 600;
+      box-shadow: 0 6px 32px 0 rgba(56, 34, 128, 0.16);
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      margin-top: 10px;
+      text-decoration: none;
+      transition: transform 0.15s cubic-bezier(.8,.2,1,1), box-shadow 0.18s;
+      opacity: 0;
+      transform: translateY(20px) scale(0.98);
+      animation: fadeInUp 1s 0.55s cubic-bezier(0.42,0,0.58,1) forwards;
+    }
+    .cta-btn:hover {
+      transform: translateY(5px) scale(1.03);
+      box-shadow: 0 10px 24px 0 rgba(68, 32, 128, 0.24);
+      background: linear-gradient(90deg, #e834a1 10%, #3487e8 90%);
+    }
+
+    .features-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2.2em;
+      margin-top: 60px;
+      margin-bottom: 18px;
+    }
+
+    .feature {
+      background: linear-gradient(120deg, #e0e7ff 0%, #f7f2ff 100%);
+      border-radius: 17px;
+      box-shadow: 0 2px 16px 0 rgba(44,44,99,0.06);
+      flex: 0 1 290px;
+      min-width: 240px;
+      max-width: 320px;
+      padding: 1.5em 1.3em 1.4em 1.3em;
+      text-align: left;
+      transition: box-shadow 0.2s;
+      opacity: 0;
+      transform: translateY(30px) scale(.98);
+      animation: fadeInUp 1s cubic-bezier(.7,.25,.35,1.1) forwards;
+    }
+    .feature:nth-child(1) {animation-delay: 0.70s;}
+    .feature:nth-child(2) {animation-delay: 0.80s;}
+    .feature:nth-child(3) {animation-delay: 0.90s;}
+    .feature-icon {
+      font-size: 2.0em;
+      margin-bottom: 0.3em;
+      color: #8e34e8;
+      animation: iconBounce 1.6s infinite alternate;
+      display: inline-block;
+      filter: drop-shadow(0 1px 0px #fff3);
+    }
+    @keyframes iconBounce {
+      0% { transform: translateY(0);}
+      100% { transform: translateY(-8px);}
+    }
+
+    .feature-title {
+      font-size: 1.2em;
+      font-weight: 700;
+      color: #42486e;
+      margin-bottom: 0.18em;
+      letter-spacing: 0.03em;
+    }
+    .feature-desc {
+      font-size: 1.05em;
+      color: #5d6683;
+      line-height: 1.45;
+    }
+
+    .bubbles-bg {
+      z-index: 0;
+      pointer-events: none;
+      position: fixed;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      top: 0;
+      left: 0;
+      opacity: .90;
+    }
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      opacity: .14;
+      filter: blur(3px);
+      animation: floatbubble 11s linear infinite;
+      will-change: opacity, transform;
+    }
+    .bubble.b1 {width:150px;height:150px;background:#6a9efc;left:6vw;top:80vh;animation-delay:0s;}
+    .bubble.b2 {width:80px;height:80px;background:#e38be6;left:80vw;top:82vh;animation-delay:1s;}
+    .bubble.b3 {width:120px;height:120px;background:#e699d1;left:32vw;top:68vh;animation-delay:2.5s;}
+    .bubble.b4 {width:90px;height:90px;background:#c6aefc;left:70vw;top:62vh;animation-delay:3.1s;}
+    .bubble.b5 {width:110px;height:110px;background:#b7e6ff;left:50vw;top:88vh;animation-delay:1.8s;}
+    @keyframes floatbubble {
+      0% {transform: translateY(0) scale(1);}
+      90% {opacity: .17; }
+      100% {transform: translateY(-100vh) scale(1.22); opacity: 0;}
+    }
+
+    .footer {
+      font-size: 0.97rem;
+      color: #8986a1;
+      text-align: center;
+      margin-top: 16px;
+      padding-bottom: 23px;
+      letter-spacing: 0.03em;
+      opacity: 0;
+      animation: fadeInUp 1s 1.35s forwards;
+    }
+    
+    @media (max-width: 785px) {
+      .hero-title {
+        font-size: 2.05rem;
+      }
+      .features-row {
+        gap: 1.2em;
+      }
+    }
+    @media (max-width: 600px) {
+      .landing-container {
+        padding-top: 20vw;
+      }
+      .features-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .feature {
+        min-width: unset;
+        max-width: 99vw;
+        margin: 0 auto;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="bubbles-bg">
+    <div class="bubble b1"></div>
+    <div class="bubble b2"></div>
+    <div class="bubble b3"></div>
+    <div class="bubble b4"></div>
+    <div class="bubble b5"></div>
+  </div>
+  <div class="landing-container">
+    <h1 class="hero-title">🚀 C++ High Performance Server</h1>
+    <div class="subtitle">Fast, modern, multi-threaded, serving web at the speed of C++!</div>
+    <a href="#features" class="cta-btn" id="getStartedBtn">Get Started</a>
+    <div id="features" class="features-row">
+      <div class="feature">
+        <div class="feature-icon">⚡</div>
+        <div class="feature-title">Blazing Speed</div>
+        <div class="feature-desc">Thread-pooled, non-blocking and ready for traffic — your static & dynamic content served instantly.</div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🔒</div>
+        <div class="feature-title">Modern & Safe</div>
+        <div class="feature-desc">Built with C++17, sandboxed static directory, secure route handling. No accidental file leaks!</div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">💎</div>
+        <div class="feature-title">Easy Extensibility</div>
+        <div class="feature-desc">Declare REST API endpoints in seconds. Plug in custom JSON, POST, or echo handlers effortlessly.</div>
+      </div>
+    </div>
+    <div class="footer">
+      &copy; 2024 C++ High Performance Server demo, by your AI Assistant.
+    </div>
+  </div>
+  <script>
+    // Animate scrolling to features on CTA click
+    document.getElementById('getStartedBtn').addEventListener('click', function(e){
+      e.preventDefault();
+      document.getElementById('features').scrollIntoView({behavior:'smooth'});
+    });
+  </script>
+</body>
+</html>
